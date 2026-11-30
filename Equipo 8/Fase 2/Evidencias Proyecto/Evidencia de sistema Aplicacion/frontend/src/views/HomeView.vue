@@ -6,12 +6,12 @@
         <div><p class="text-sm text-[var(--teal)]">{{ roleNames[auth.userRole || ''] || 'Inicio' }}</p><h1 class="text-3xl font-bold">{{ heading }}</h1><p class="mt-2">Hola, {{ auth.user?.fullName || 'bienvenido' }}. {{ description }}</p></div>
         <button @click="load(0)" :disabled="loading" class="border rounded-lg px-4 py-2 disabled:opacity-50">Actualizar resumen</button>
       </header>
-      <nav aria-label="Accesos rápidos" class="flex flex-wrap gap-3 text-[var(--teal)]">
-        <RouterLink :to="auth.userRole === 'ADMIN' ? '/admin/builder' : '/dev/workbench'" class="underline">{{ auth.userRole === 'ADMIN' ? 'Constructor de proyectos' : 'Mi banco de trabajo' }}</RouterLink>
-        <RouterLink v-if="manager" to="/admin/builder" class="underline">Gestionar proyectos</RouterLink>
-        <RouterLink to="/sprints" class="underline">Planificación de sprints</RouterLink>
-        <RouterLink v-if="manager" to="/admin/incidents" class="underline">Gestionar incidencias</RouterLink>
-        <RouterLink to="/tickets/search" class="underline">Búsqueda avanzada</RouterLink>
+      <nav aria-label="Accesos rápidos" class="flex flex-wrap gap-3">
+        <RouterLink v-if="manager" to="/admin/builder" class="quick-action"><FolderOpen :size="18" aria-hidden="true" />Gestionar proyectos</RouterLink>
+        <RouterLink v-if="auth.userRole !== 'ADMIN'" to="/dev/workbench" class="quick-action"><LayoutDashboard :size="18" aria-hidden="true" />Mi banco de trabajo</RouterLink>
+        <RouterLink to="/sprints" class="quick-action"><CalendarDays :size="18" aria-hidden="true" />Planificar sprints</RouterLink>
+        <RouterLink v-if="manager" to="/admin/incidents" class="quick-action"><TriangleAlert :size="18" aria-hidden="true" />Gestionar incidencias</RouterLink>
+        <RouterLink to="/tickets/search" class="quick-action"><Search :size="18" aria-hidden="true" />Búsqueda avanzada</RouterLink>
       </nav>
       <label v-if="manager" class="block max-w-md">Equipo
         <select v-model="teamId" @change="changeTeam" :disabled="loading" class="block w-full mt-2 border rounded-lg p-3 bg-[var(--bg-panel)]"><option value="">Vista general</option><option v-for="team in data?.teams || []" :key="team.id" :value="team.id">{{ team.name }}</option></select>
@@ -56,6 +56,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
+import { CalendarDays, FolderOpen, LayoutDashboard, Search, TriangleAlert } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import { apiClient } from '@/services/api'
 type Focus = 'pending' | 'in_progress' | 'blocked' | 'overdue' | 'upcoming'
@@ -91,3 +92,36 @@ function changeTeam() { focus.value = 'pending'; void load(0) }
 onMounted(() => { void load(0) })
 onBeforeUnmount(() => { generation++ })
 </script>
+
+<style scoped>
+/* Accesos secundarios con contraste propio en ambos temas. */
+.quick-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #b7d4c2;
+  border-radius: .75rem;
+  background: #edf6f0;
+  color: #174d35;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.quick-action:hover {
+  background: #dceee2;
+  border-color: #6d9f81;
+  color: #174d35;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgb(23 77 53 / 8%);
+}
+.quick-action:focus-visible { outline: 3px solid #176b43; outline-offset: 3px; }
+.quick-action :deep(svg) { flex-shrink: 0; }
+:global([data-theme="dark"]) .quick-action { background: #17382b; border-color: #3d6b51; color: #dbf4e4; }
+:global([data-theme="dark"]) .quick-action:hover { background: #244c39; border-color: #7ebc94; color: #dbf4e4; }
+:global([data-theme="dark"]) .quick-action:focus-visible { outline-color: #adea4b; }
+</style>
