@@ -2,7 +2,7 @@
   <!-- Encabezado superior de la aplicación CoreStream -->
   <!-- Proporciona navegación principal, cambio de rol, notificaciones y opciones de usuario -->
   <header class="bg-[var(--bg-header)] border-b border-[var(--border-subtle)] sticky top-0 z-[100]">
-    <div class="px-4 py-3 flex items-center justify-between gap-4">
+    <div class="px-4 py-3 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2 sm:gap-4">
 
       <!-- Sección izquierda: Logo y cambio de rol (Admin/Developer) -->
       <div class="flex items-center gap-6 min-w-0">
@@ -28,16 +28,17 @@
       </div>
 
       <!-- Sección central: Se utiliza para expansión futura -->
-      <div class="flex-1 flex flex-wrap justify-end gap-x-4 gap-y-1">
+      <div class="order-last basis-full xl:order-none xl:basis-auto xl:flex-1 flex flex-wrap justify-start xl:justify-end gap-x-4 gap-y-1">
         <RouterLink to="/home" class="text-sm text-[var(--text-primary)] hover:underline">Inicio</RouterLink>
         <RouterLink to="/sprints" class="text-sm text-[var(--text-primary)] hover:underline">Sprints</RouterLink>
         <RouterLink to="/offline" class="text-sm text-[var(--text-primary)] hover:underline">Sin conexión</RouterLink>
-        <RouterLink to="/search" class="text-sm text-[var(--text-primary)] hover:underline">Búsqueda global</RouterLink>
         <RouterLink to="/tickets/search" class="text-sm text-[var(--text-primary)] hover:underline">Buscar tickets</RouterLink>
       </div>
 
+      <HeaderSearch class="ml-auto xl:ml-0" />
+
       <!-- Sección derecha: Notificaciones, idioma, ajustes, usuario y modo oscuro -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1 sm:gap-3">
         
         <!-- Campana de notificaciones -->
         <NotificationBell />
@@ -230,6 +231,7 @@
 </template>
 
 <script setup lang="ts">
+import HeaderSearch from './HeaderSearch.vue'
 /**
  * Componente AppHeader - Encabezado principal de CoreStream
  * 

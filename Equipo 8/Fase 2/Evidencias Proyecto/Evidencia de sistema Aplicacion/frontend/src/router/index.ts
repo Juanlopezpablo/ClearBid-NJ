@@ -554,7 +554,7 @@ router.beforeEach(
     if (requiresAuth && !isAuthenticated) {
       next({
         name: 'Login',
-        query: { redirect: to.path }
+        query: { redirect: to.fullPath }
       })
       return
     }
