@@ -12,6 +12,11 @@ describe('Inicio adaptado por rol', () => {
     mocks.auth.userRole = role
     const wrapper = render(); await flushPromises()
     expect(wrapper.get('h1').text()).toBe(heading)
+    const actions = wrapper.get('nav[aria-label="Accesos rápidos"]').findAll('router-link-stub')
+    const destinations = actions.map(action => action.attributes('to'))
+    expect(new Set(destinations).size).toBe(destinations.length)
+    expect(destinations.includes('/admin/builder')).toBe(role !== 'DEVELOPER')
+    expect(destinations.includes('/dev/workbench')).toBe(role !== 'ADMIN')
     expect(wrapper.find('select').exists()).toBe(role !== 'DEVELOPER')
     if (role === 'DEVELOPER') expect(wrapper.text()).not.toContain('Gestionar incidencias')
   })
