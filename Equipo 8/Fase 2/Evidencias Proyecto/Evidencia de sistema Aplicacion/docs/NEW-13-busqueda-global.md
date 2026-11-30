@@ -2,7 +2,13 @@
 
 ## Alcance
 
-Entrada «Búsqueda global» en el encabezado, ruta `/#/search`. Búsqueda literal
+Barra «Buscar en CoreStream…» en el encabezado. Al pulsar Enter o la lupa abre
+`/#/search?q=texto` y aplica la consulta; en pantallas pequeñas se despliega
+desde un botón de lupa. Los filtros se conservan en la pantalla de resultados
+y la URL admite `q` y `kind` para compartir una consulta y volver atrás.
+El acceso «Buscar tickets» conserva la búsqueda avanzada de NEW-03.
+
+Búsqueda literal
 sin distinción de mayúsculas, de 2 a 200 caracteres, por título/nombre,
 descripción o identificador de tickets de desarrollo y soporte, aplicaciones,
 épicas e incidencias; documentos por nombre y contenido extraído.
